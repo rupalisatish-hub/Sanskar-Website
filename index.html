@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sanskar Website</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f5f5f5;
+      padding: 40px;
+    }
+
+    #buttonArea {
+      margin-top: 30px;
+      position: relative;
+      height: 220px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    #yesBtn {
+      background: green;
+      color: white;
+    }
+
+    #noBtn {
+      background: red;
+      color: white;
+      position: absolute;
+      left: 55%;
+      top: 0px;
+    }
+
+    img {
+      width: 250px;
+      margin: 15px;
+      border-radius: 15px;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>Hey YOU ! Do you want to see Sanskar's Photos?</h1>
+
+  <div id="buttonArea">
+    <button id="yesBtn" onclick="showYes()">YES</button>
+    <button id="noBtn">NO</button>
+  </div>
+
+  <div id="photos"></div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    // Move NO button to random place
+    function moveNoButton() {
+      const x = Math.random() * 70;   // 0 to 70%
+      const y = Math.random() * 150;  // 0 to 150px
+      noBtn.style.left = x + "%";
+      noBtn.style.top = y + "px";
+    }
+
+    // When you CLICK the NO button, it moves away
+    noBtn.addEventListener("click", moveNoButton);
+
+    function showYes() {
+      document.getElementById("photos").innerHTML = `
+        <h2>Yay! 😄 Here are my photos</h2>
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+      `;
+    }
+  </script>
+
+</body>
+</html>
